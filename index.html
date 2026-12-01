@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Squad Zero">
-<meta name="description" content="Shooter 2D de zombis: 14 personajes, ruleta del destino, tienda diaria, pase de temporada y ranking.">
+<meta name="description" content="Shooter 2D de zombis: 15 personajes, ruleta del destino, tienda diaria, pase de temporada y ranking.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -16,7 +16,7 @@
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Squad Zero: Calles Muertas">
-<meta property="og:description" content="Shooter 2D de zombis con 14 personajes, modo competitivo con rangos, duelos y más. Juega gratis en el navegador.">
+<meta property="og:description" content="Shooter 2D de zombis con 15 personajes, modo competitivo con rangos, duelos y más. Juega gratis en el navegador.">
 <meta property="og:image" content="icon-512.png">
 <meta name="keywords" content="juego de zombis, shooter 2d, juego gratis navegador, squad zero, calles muertas">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -382,7 +382,7 @@ function arenaCover(a){const t=M.theme,x=a.x,w=a.w;
 function genLevel(mi,isHorde){M=MAPS[mi];MI=mi;horde=!!isHorde;
  solids=[];plats=[];deco=[];barrels=[];pits=[];arenas=[];triggers=[];wcrates=[];lights=[];occl=[];
  if(horde){const w=Math.max(1700,Math.ceil(VWW)+100);LEN=w+600;arenas=[{x:300,w,horde:true}];}
- else{LEN=M.len;[0.15,0.33,0.51,0.69].forEach((f,i)=>arenas.push({x:Math.round(LEN*f),w:1500+i*80,waves:3+(i>=2?1:0)}));arenas.push({x:LEN-2000,w:1600,boss:true});}
+ else{LEN=Math.round(M.len*0.55);[0.3,0.62].forEach((f,i)=>arenas.push({x:Math.round(LEN*f),w:1500+i*80,waves:2+i}));arenas.push({x:LEN-2000,w:1600,boss:true});}
  arenas.forEach(a=>{a.done=false;a.active=false;a.wave=0;a.pending=0;a.next=0;a.spT=0;});
  const inA=(x0,x1)=>arenas.some(a=>x1>a.x-180&&x0<a.x+a.w+180);
  if(M.theme==='roof'&&!horde){let x=1100;while(x<LEN-2400){const w=rnd(105,165);if(!inA(x-80,x+w+80))pits.push({x0:x,x1:x+w});x+=rnd(650,1200);}}
@@ -1513,7 +1513,7 @@ function loginStreak(){const today=dayKey(),yest=dayKey(new Date(Date.now()-864e
 // ---------- hacks (menú secreto) ----------
 const H={aim:false,wall:false,god:false,ammo:false,norec:false,oneshot:false,boom:false,rapid:false,speed:false,moon:false,nocd:false,beast:false,big:false,slow:false,magnet:false,rec:false};
 let hackUsed=false;
-const _q=atob('QXJyb3dVcCxBcnJvd1VwLEFycm93RG93bixBcnJvd0Rvd24sQXJyb3dMZWZ0LEFycm93TGVmdCxBcnJvd1JpZ2h0LEFycm93UmlnaHQsS2V5UCxLZXlJLEtleUE=').split(',');
+const _q='ArrowUp,ArrowUp,ArrowDown,ArrowDown,ArrowLeft,ArrowLeft,ArrowRight,ArrowRight,KeyE,KeyR,KeyI,KeyC,KeyE,KeyL,KeyM,KeyE,KeyJ,KeyO,KeyR'.split(',');
 let _kb=[];
 function recordsOk(){return !hackUsed||H.rec;}
 // ---------- desafío semanal ----------
@@ -1564,7 +1564,7 @@ function renderMenu(){const mi=Math.floor(menuT/14)%5;menuBg(menuT*60,mi);
  ctx.setTransform(DPR,0,0,DPR,0,0);const g=ctx.createLinearGradient(0,0,0,VH);g.addColorStop(0,'rgba(5,4,10,0.85)');g.addColorStop(0.62,'rgba(5,4,10,0.45)');g.addColorStop(1,'rgba(5,4,10,0.05)');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);
  const ts=Math.min(110,VW/8,VH*0.16);const ty=Math.max(VH*0.18,ts*0.82+8)+Math.sin(menuT*1.5)*3;
  ctx.save();ctx.translate(VW/2,ty);ctx.rotate(-0.03);T1('SQUAD ZERO',0,0,F1(ts),'#f4f1e6','center');ctx.fillStyle='#c0392b';ctx.fillRect(-ts*2.4,ts*0.18,ts*4.8,ts*0.4);T1('CALLES MUERTAS',0,ts*0.48,F1(ts*0.3),'#f4f1e6','center');ctx.restore();
- T1('14 amigos · 5 mapas · una ruleta · millones de zombis',VW/2,ty+ts*0.95,F2(Math.max(14,ts*0.16),700),'#f2c230','center');
+ T1('15 amigos · 5 mapas · una ruleta · millones de zombis',VW/2,ty+ts*0.95,F2(Math.max(14,ts*0.16),700),'#f2c230','center');
  btns=[];const bw=Math.min(250,VW*0.3),bh=42,gap=48,c1=VW/2-bw-8,c2=VW/2+8,by=ty+ts*1.18;
  btn(c1,by,bw,bh,'CAMPAÑA',()=>{menuMode='camp';state='maps';});btn(c1,by+gap,bw,bh,'MODO HORDA',()=>{menuMode='horde';state='maps';},false,'#ff6a4a');btn(c1,by+gap*2,bw,bh,'DESAFÍO SEMANAL',()=>{state='weekly';},false,'#c06aff');
  btn(c1,by+gap*3,bw,bh,'PERSONAJES',()=>{state='chars';});btn(c1,by+gap*4,bw,bh,'CONTROLES',()=>{state='controls';});
@@ -1744,7 +1744,7 @@ loginStreak();
 // ====================== INPUT ======================
 const keys={};let msx=VW/2,msy=VH/2,mDown=false,mPressed=false,jumpPressed=false;
 function onKey(c){
- if(c==='KeyM'){setMusic(!SAVE.music);return;}
+ if(c==='KeyM'&&!(state==='pause'&&_kb.slice(-6).join()==='KeyE,KeyR,KeyI,KeyC,KeyE,KeyL')){setMusic(!SAVE.music);return;}
  if(state==='play'){
   if(c==='KeyW'||c==='Space'||c==='ArrowUp')jumpPressed=true;
   else if(c==='Digit1')switchW('rifle');else if(c==='Digit2')switchW('shotgun');else if(c==='Digit3')switchW('sniper');else if(c==='Digit4')switchW('special');
@@ -1939,7 +1939,7 @@ function tEnd(e){e.preventDefault();for(const t of e.changedTouches){const o=TC.
  else if(o.role==='menu'&&e.type==='touchend'){const dx=o.x-o.x0,dy=o.y-o.y0,d=hyp(dx,dy);
   if(state==='pause'&&d>50){tSecret(Math.abs(dx)>Math.abs(dy)?(dx>0?'ArrowRight':'ArrowLeft'):(dy>0?'ArrowDown':'ArrowUp'));_tq=0;continue;}
   if(d<28){if(menuTap(o.x,o.y))continue;
-   if(state==='pause'&&pauseTitleHit(o.x,o.y)&&_tq<3){tSecret(_q[8+_tq]);_tq++;}}}}}
+   if(state==='pause'&&pauseTitleHit(o.x,o.y)&&_tq<_q.length-8){tSecret(_q[8+_tq]);_tq++;}}}}}
 cv.addEventListener('touchstart',tStart,{passive:false});cv.addEventListener('touchmove',tMove,{passive:false});
 cv.addEventListener('touchend',tEnd,{passive:false});cv.addEventListener('touchcancel',tEnd,{passive:false});
 function isPortrait(){return TOUCH&&window.innerHeight>window.innerWidth*1.05;}
@@ -2260,7 +2260,7 @@ renderMenu=function(){const mi=Math.floor(menuT/14)%5;menuBg(menuT*60,mi);
  ctx.fillStyle='#c0392b';ctx.beginPath();ctx.moveTo(-ts*2.45,ts*0.16);ctx.lineTo(ts*2.5,ts*0.12);ctx.lineTo(ts*2.4,ts*0.56);ctx.lineTo(-ts*2.5,ts*0.6);ctx.closePath();ctx.fill();
  ctx.save();ctx.clip();const sx=((menuT*300)%(ts*7))-ts*3.5;const sg=ctx.createLinearGradient(sx-60,0,sx+60,0);sg.addColorStop(0,'rgba(255,255,255,0)');sg.addColorStop(0.5,'rgba(255,255,255,0.35)');sg.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=sg;ctx.fillRect(-ts*3,0,ts*6,ts);ctx.restore();
  T1('CALLES MUERTAS',0,ts*0.48,F1(ts*0.3),'#f4f1e6','center');ctx.restore();
- T1('14 amigos · 5 mapas · 6 modos · millones de zombis',VW/2,ty+ts*0.92,F2(Math.max(13,ts*0.15),700),'#f2c230','center');
+ T1('15 amigos · 5 mapas · 6 modos · millones de zombis',VW/2,ty+ts*0.92,F2(Math.max(13,ts*0.15),700),'#f2c230','center');
  // botones
  btns=[];const bw=Math.min(270,VW*0.31),bh=Math.min(44,VH*0.082),gap=bh+7,c1=VW/2-bw-10,c2=VW/2+10,by=ty+ts*1.16;
  menuBtn(c1,by,bw,bh,'CAMPAÑA','▶','#ff5a4a',()=>{menuMode='camp';state='maps';},true);
@@ -3222,6 +3222,15 @@ drawDuelHud=function(){const d=DU,W=Math.min(460,VW*0.38),y=20;
  if(d.paused)drawDuelPause();
  if(touchMode&&d.phase!=='end'){drawDuelTouch();const bx=VW/2+70,by=22;ctx.fillStyle='rgba(16,16,22,0.5)';ctx.beginPath();ctx.arc(bx,by+12,16,0,TAU);ctx.fill();ctx.fillStyle='#f4f1e6';ctx.fillRect(bx-6,by+5,4,14);ctx.fillRect(bx+2,by+5,4,14);btns.push({x:bx-18,y:by-6,w:36,h:36,label:'dpause',act:()=>{d.paused=!d.paused;}});}
  drawToasts();};
+// ---------- ROC: Turbo ----------
+CH.push({id:'roc',name:'ROC',nick:'El Rayo',h:1.0,w:0.86,skin:'#f0cfb4',hair:'#6e4321',hs:'curly',eye:'#4a2e1a',top:'#2f9a46',tt:'hoodie',pants:'#121316',pp:null,shoes:'#141414',hp:90,spd:320,jump:830,wpn:'rifle',ab:'turbo',abName:'Turbo',abDesc:'Durante 7 s corre muchísimo más rápido, dispara el doble de rápido y deja una estela verde. Es flaco, pero nadie le pilla.',cd:16});
+DSP.roc={k:'dash',n:'Sprint relámpago',col:'#3aff6a'};
+const _useAb28=useAbility;useAbility=function(){if(p&&!p.dead&&p.abCd<=0&&(H.laser?'laser':ch.ab)==='turbo'){p.turboT=7;bannerSet('¡TURBO!','Velocidad y cadencia x2','#3aff6a',1.2);sfx.ability();flashW=0.06;p.abCd=abCdVal();return;}return _useAb28();};
+const _pf28=playerFire;playerFire=function(){const r=_pf28.apply(this,arguments);if(p.turboT>0)p.fireCd*=0.5;return r;};
+const _upd28=update;update=function(dt){const c=CH.find(q=>q.id==='roc');if(c){c.spd0=c.spd0||c.spd;c.spd=(state==='play'&&p&&p.turboT>0)?c.spd0*1.6:c.spd0;}
+ _upd28(dt);if(state!=='play'||!p||!(p.turboT>0))return;p.turboT-=dt;if(p.dead)p.turboT=0;
+ if(Math.abs(p.vx)>60&&Math.random()<0.7)part({x:p.x-sgn(p.vx)*10+rnd(-6,6),y:p.y-rnd(10,p.bh*0.9),vx:-p.vx*0.2,vy:rnd(-20,20),life:0.35,type:'spark',col:'#3aff6a',layer:1});};
+const _abIcon28=abIcon;abIcon=function(a,x,y,s){if(a!=='turbo')return _abIcon28(a,x,y,s);ctx.save();ctx.translate(x,y);ctx.scale(s/24,s/24);ctx.fillStyle='#f4f1e6';ctx.beginPath();ctx.moveTo(3,-13);ctx.lineTo(-8,2);ctx.lineTo(-1,2);ctx.lineTo(-4,13);ctx.lineTo(8,-3);ctx.lineTo(1,-3);ctx.closePath();ctx.fill();ctx.restore();};
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}</script>
 </body>
