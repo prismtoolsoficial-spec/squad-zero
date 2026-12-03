@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Squad Zero">
-<meta name="description" content="Shooter 2D de zombis: 15 personajes, ruleta del destino, tienda diaria, pase de temporada y ranking.">
+<meta name="description" content="Shooter 2D de zombis: 16 personajes, ruleta del destino, tienda diaria, pase de temporada y ranking.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -16,7 +16,7 @@
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Squad Zero: Calles Muertas">
-<meta property="og:description" content="Shooter 2D de zombis con 15 personajes, modo competitivo con rangos, duelos y más. Juega gratis en el navegador.">
+<meta property="og:description" content="Shooter 2D de zombis con 16 personajes, modo competitivo con rangos, duelos y más. Juega gratis en el navegador.">
 <meta property="og:image" content="icon-512.png">
 <meta name="keywords" content="juego de zombis, shooter 2d, juego gratis navegador, squad zero, calles muertas">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1565,7 +1565,7 @@ function renderMenu(){const mi=Math.floor(menuT/14)%5;menuBg(menuT*60,mi);
  ctx.setTransform(DPR,0,0,DPR,0,0);const g=ctx.createLinearGradient(0,0,0,VH);g.addColorStop(0,'rgba(5,4,10,0.85)');g.addColorStop(0.62,'rgba(5,4,10,0.45)');g.addColorStop(1,'rgba(5,4,10,0.05)');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);
  const ts=Math.min(110,VW/8,VH*0.16);const ty=Math.max(VH*0.18,ts*0.82+8)+Math.sin(menuT*1.5)*3;
  ctx.save();ctx.translate(VW/2,ty);ctx.rotate(-0.03);T1('SQUAD ZERO',0,0,F1(ts),'#f4f1e6','center');ctx.fillStyle='#c0392b';ctx.fillRect(-ts*2.4,ts*0.18,ts*4.8,ts*0.4);T1('CALLES MUERTAS',0,ts*0.48,F1(ts*0.3),'#f4f1e6','center');ctx.restore();
- T1('15 amigos · 5 mapas · una ruleta · millones de zombis',VW/2,ty+ts*0.95,F2(Math.max(14,ts*0.16),700),'#f2c230','center');
+ T1('16 amigos · 5 mapas · una ruleta · millones de zombis',VW/2,ty+ts*0.95,F2(Math.max(14,ts*0.16),700),'#f2c230','center');
  btns=[];const bw=Math.min(250,VW*0.3),bh=42,gap=48,c1=VW/2-bw-8,c2=VW/2+8,by=ty+ts*1.18;
  btn(c1,by,bw,bh,'CAMPAÑA',()=>{menuMode='camp';state='maps';});btn(c1,by+gap,bw,bh,'MODO HORDA',()=>{menuMode='horde';state='maps';},false,'#ff6a4a');btn(c1,by+gap*2,bw,bh,'DESAFÍO SEMANAL',()=>{state='weekly';},false,'#c06aff');
  btn(c1,by+gap*3,bw,bh,'PERSONAJES',()=>{state='chars';});btn(c1,by+gap*4,bw,bh,'CONTROLES',()=>{state='controls';});
@@ -2058,16 +2058,16 @@ function updShadows(dt){for(const z of zs){if(z.shadowT===undefined||z.dead)cont
 const _gore6=goreKill;goreKill=function(z,hy,kind,menu){if(z.shadowKill)return;_gore6(z,hy,kind,menu);};
 function updClones(dt){for(const c of CLONES){c.t-=dt;c.spawn=Math.max(0,c.spawn-dt);if(p.dead){c.t=Math.min(c.t,0.5);}
   let tgt=null,bd=900;for(const z of zs){if(z.dead||z.shadowT!==undefined)continue;const d=Math.abs(z.x-c.x);if(d<bd&&z.x>camX-40&&z.x<camX+VWW+60){bd=d;tgt=z;}}
-  const tx=tgt?(tgt.x>c.x?Math.min(p.x+150,tgt.x-160):Math.max(p.x-150,tgt.x+160)):p.x+(p.f>0?-70:70);const dx=tx-c.x;c.vx+=((Math.abs(dx)>25?sgn(dx)*330:0)-c.vx)*Math.min(1,dt*8);
+  const tx=(tgt?(tgt.x>c.x?Math.min(p.x+150,tgt.x-160):Math.max(p.x-150,tgt.x+160)):p.x+(p.f>0?-70:70))+(c.off||0);const dx=tx-c.x;c.vx+=((Math.abs(dx)>25?sgn(dx)*330:0)-c.vx)*Math.min(1,dt*8);
   c.vy+=GRAV*dt;c.vy=Math.min(c.vy,1300);const wasAir=!c.onGround;moveBody(c,dt,false);if(c.hitWall&&c.onGround)c.vy=-880;if(c.y>GY+200||Math.abs(c.x-p.x)>900){c.x=p.x-p.f*40;c.y=p.y-10;c.vy=0;smoke(c.x,c.y-40,6,12,'120,220,255');}
   if(lockA)c.x=clamp(c.x,lockA.L+15,lockA.R-15);c.ph+=Math.abs(c.vx)*dt*0.048;c.cd-=dt;
   if(tgt){const ty=tgt.y-tgt.bh*0.62,hx=c.x,hy=c.y-c.bh*0.62;c.aim=Math.atan2(ty-hy,tgt.x-hx)+rnd(-0.04,0.04);c.f=tgt.x>=c.x?1:-1;
-   if(c.cd<=0&&c.spawn<=0){c.cd=0.12;const mx=hx+Math.cos(c.aim)*34,my=hy+Math.sin(c.aim)*34;bullets.push({x:mx,y:my,ox:mx,oy:my,vx:Math.cos(c.aim)*2500,vy:Math.sin(c.aim)*2500,dmg:24*PK.dmg,owner:'p',life:0.6,pierce:1,hitSet:null,src:'CLON',dist:0,col:'#7af0ff',w:1.8,tl:90});muzzle(mx,my,c.aim,false);if(Math.random()<0.5)sfx.hit&&0;}}
+   if(c.cd<=0&&c.spawn<=0){c.cd=c.rate||0.12;const mx=hx+Math.cos(c.aim)*34,my=hy+Math.sin(c.aim)*34;bullets.push({x:mx,y:my,ox:mx,oy:my,vx:Math.cos(c.aim+(c.spr?rnd(-c.spr,c.spr):0))*2500,vy:Math.sin(c.aim+(c.spr?rnd(-c.spr,c.spr):0))*2500,dmg:(c.dmg||24)*PK.dmg,owner:'p',life:0.6,pierce:1,hitSet:null,src:c.ally?'ESCOLTA':'CLON',dist:0,col:c.ally?'#ffd23a':'#7af0ff',w:1.8,tl:90});muzzle(mx,my,c.aim,false);if(Math.random()<0.5)sfx.hit&&0;}}
   else{c.aim=c.f>0?0:Math.PI;}}
  for(const c of CLONES)if(c.t<=0)smoke(c.x,c.y-40,14,16,'120,220,255');CLONES=CLONES.filter(c=>c.t>0);}
-function drawClones(){for(const c of CLONES){const a=Math.min(1,c.t*2)*(c.spawn>0?1-c.spawn*1.6:1);if(a<=0)continue;glowAura(c.x,c.y-40,'#3ad0ff');
-  ctx.save();ctx.globalAlpha=0.82*a;drawHuman(ctx,c.L,{x:c.x,y:c.y,f:c.f,sc:1,t:T+3,run:c.ph,runAmt:c.onGround?Math.min(1,Math.abs(c.vx)/200):0,air:c.onGround?0:-1,gun:WPN[c.L.wpn].gun,aim:c.aim});ctx.restore();
-  ctx.globalAlpha=1;T1(Math.ceil(c.t)+'s',c.x,c.y-c.bh-16,F2(12,700),'#7af0ff','center');}}
+function drawClones(){for(const c of CLONES){const a=Math.min(1,c.t*2)*(c.spawn>0?1-c.spawn*1.6:1);if(a<=0)continue;if(!c.ally)glowAura(c.x,c.y-40,'#3ad0ff');
+  ctx.save();ctx.globalAlpha=(c.ally?1:0.82)*a;drawHuman(ctx,c.L,{x:c.x,y:c.y,f:c.f,sc:1,t:T+3,run:c.ph,runAmt:c.onGround?Math.min(1,Math.abs(c.vx)/200):0,air:c.onGround?0:-1,gun:WPN[c.L.wpn].gun,aim:c.aim});ctx.restore();
+  ctx.globalAlpha=1;if(c.ally){T1(c.ally,c.x,c.y-c.bh-30,F1(14),'#ffd23a','center');T1(Math.ceil(c.t)+'s',c.x,c.y-c.bh-14,F2(11,700),'#f4f1e6','center');}else T1(Math.ceil(c.t)+'s',c.x,c.y-c.bh-16,F2(12,700),'#7af0ff','center');}}
 function updGiant(dt){const tg=p.giantT>0?3:1;p.gs=(p.gs||1)+(tg-(p.gs||1))*Math.min(1,dt*5);if(p.giantT>0){p.giantT-=dt;if(p.giantT<=0){smoke(p.x,p.y-80,16,22);sfx.whoosh();}}
  if((p.gs||1)>1.4&&!p.dead){const hw=14*p.gs;for(const z of zs){if(z.dead||z.shadowT!==undefined)continue;if(Math.abs(z.x-p.x)<hw+z.bw/2&&p.y>z.y-z.bh&&p.y-p.bh<z.y){if(z.boss)hurtZ(z,900*dt,'GIGANTE',p.x,false,0,0);else{hurtZ(z,99999,'APLASTADO',p.x,false,sgn(z.x-p.x)*700,-650);addShake(5);}}}
   if(p.onGround&&Math.abs(p.vx)>60){p.stepAcc=(p.stepAcc||0)+Math.abs(p.vx)*dt;if(p.stepAcc>140){p.stepAcc=0;addShake(4);dust(p.x+rnd(-20,20),p.y,4);sfx.land();}}
@@ -2210,7 +2210,7 @@ function drawHUD6(){if(state!=='play'||!p)return;ctx.setTransform(DPR,0,0,DPR,0,
  if(SHADE>0||SNAP){const [sx,sy]=[(p.x-camX)*S,(p.y-p.bh*0.7-camY)*S];if(SNAP){const r=SNAP.t*Math.max(VW,VH)*0.9;ctx.strokeStyle=`rgba(160,90,255,${Math.max(0,0.8-SNAP.t*0.35)})`;ctx.lineWidth=18*(1-SNAP.t/2.6)+2;ctx.beginPath();ctx.arc(sx,sy,r,0,TAU);ctx.stroke();}
   ctx.fillStyle=`rgba(20,0,40,${Math.min(0.45,SHADE*0.3)})`;ctx.fillRect(0,0,VW,VH);}
  if(p.giantT>0){T1('GIGANTE '+Math.ceil(p.giantT)+'s',VW/2,VH-140,F1(20),'#ff8a3a','center');}
- if(CLONES.length)T1('CLON '+Math.ceil(CLONES[0].t)+'s',VW/2,VH-140,F1(20),'#7af0ff','center');}
+ if(CLONES.length&&!CLONES[0].ally)T1('CLON '+Math.ceil(CLONES[0].t)+'s',VW/2,VH-140,F1(20),'#7af0ff','center');}
 // ---------- enganches al bucle ----------
 const _upd6=update,_rend6=render;
 update=function(dt){_upd6(dt);if(state==='play'&&p){const wdt=dt*(p.btT>0?0.3:1)*slow;updParkour(dt);updShadows(wdt);updClones(wdt);updGiant(dt);
@@ -2261,7 +2261,7 @@ renderMenu=function(){const mi=Math.floor(menuT/14)%5;menuBg(menuT*60,mi);
  ctx.fillStyle='#c0392b';ctx.beginPath();ctx.moveTo(-ts*2.45,ts*0.16);ctx.lineTo(ts*2.5,ts*0.12);ctx.lineTo(ts*2.4,ts*0.56);ctx.lineTo(-ts*2.5,ts*0.6);ctx.closePath();ctx.fill();
  ctx.save();ctx.clip();const sx=((menuT*300)%(ts*7))-ts*3.5;const sg=ctx.createLinearGradient(sx-60,0,sx+60,0);sg.addColorStop(0,'rgba(255,255,255,0)');sg.addColorStop(0.5,'rgba(255,255,255,0.35)');sg.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=sg;ctx.fillRect(-ts*3,0,ts*6,ts);ctx.restore();
  T1('CALLES MUERTAS',0,ts*0.48,F1(ts*0.3),'#f4f1e6','center');ctx.restore();
- T1('15 amigos · 5 mapas · 6 modos · millones de zombis',VW/2,ty+ts*0.92,F2(Math.max(13,ts*0.15),700),'#f2c230','center');
+ T1('16 amigos · 5 mapas · 6 modos · millones de zombis',VW/2,ty+ts*0.92,F2(Math.max(13,ts*0.15),700),'#f2c230','center');
  // botones
  btns=[];const bw=Math.min(270,VW*0.31),bh=Math.min(44,VH*0.082),gap=bh+7,c1=VW/2-bw-10,c2=VW/2+10,by=ty+ts*1.16;
  menuBtn(c1,by,bw,bh,'CAMPAÑA','▶','#ff5a4a',()=>{menuMode='camp';state='maps';},true);
@@ -3474,6 +3474,18 @@ const _sz31=spawnZ;spawnZ=function(type,x,fromTop,ar){const z=_sz31(type,x,fromT
 const _sb31=spawnBoss;spawnBoss=function(k,x){_sb31(k,x);if(RANKED&&boss&&!boss._rk){boss._rk=1;const m=0.8+0.06*rkT();boss.hp*=m;boss.maxHp*=m;if(boss.armor){boss.armor*=m;boss.maxArmor*=m;}}};
 const _dp31=damagePlayer;damagePlayer=function(d,fx,b,bvx){if(RANKED)d*=1+0.025*rkT();return _dp31(d,fx,b,bvx);};
 const _upd31=update;update=function(dt){if(RANKED&&state==='play'&&p)hordeWave=Math.min(RKM.G,rkProg());_upd31(dt);};
+// ---------- TALHA: Nike Tech + escoltas ----------
+CH.push({id:'talha',name:'TALHA',nick:'Nike Tech',h:1.0,w:1.0,skin:'#9a6a46',hair:'#0d0d0f',hs:'slick',eye:'#2a1a10',top:'#55585e',tt:'track',pants:'#55585e',pp:null,shoes:'#f4f4f4',hp:105,spd:310,jump:820,wpn:'rifle',ab:'squad',abName:'Escoltas',abDesc:'Llama a sus dos escoltas, El Tanque y El Primo, que pelean a su lado durante 30 s: uno con escopeta y el otro con rifle.',cd:55});
+DSP.talha={k:'proj',n:'Llamada a los escoltas',col:'#ffd23a',spd:700,dmg:12};
+const ESC_L=[
+ {id:'esc_tanque',name:'EL TANQUE',h:1.12,w:1.3,skin:'#6b4630',hair:'#111',hs:'short',eye:'#1a1008',glasses:'sun',top:'#111214',tt:'tee',pants:'#111214',pp:null,shoes:'#0c0c0c',wpn:'shotgun'},
+ {id:'esc_primo',name:'EL PRIMO',h:1.0,w:0.95,skin:'#c69a72',hair:'#2a1a10',hs:'wavy',eye:'#2a1a10',glasses:'sun',top:'#f0f0f0',tt:'track',pants:'#f0f0f0',pp:'stripe',shoes:'#111',wpn:'rifle'}];
+const _useAb32=useAbility;useAbility=function(){if(p&&!p.dead&&p.abCd<=0&&(H.laser?'laser':ch.ab)==='squad'){
+  CLONES=ESC_L.map((L,i)=>({x:p.x+(i?60:-60),y:p.y-300,vx:0,vy:200,bw:24,bh:66*L.h,onGround:false,onPlat:null,t:30,f:p.f,aim:0,cd:0.4,ph:0,L,spawn:0.4,ally:L.name,off:i?110:-110,rate:i?0.13:0.6,dmg:i?24:60,spr:i?0:0}));
+  for(const c of CLONES){smoke(c.x,p.y-40,14,18,'255,210,60');}
+  bannerSet('¡ESCOLTAS!','El Tanque y El Primo pelean contigo · 30 s','#ffd23a',1.8);sfx.power();addShake(6);p.abCd=abCdVal();return;}
+ return _useAb32();};
+const _abIcon32=abIcon;abIcon=function(a,x,y,s){return _abIcon32(a==='squad'?'clone':a,x,y,s);};
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}</script>
 </body>
