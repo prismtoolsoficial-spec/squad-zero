@@ -3504,7 +3504,23 @@ const _accTorso33=accTorso;accTorso=function(c,L,tw,tor,t){const A=L.acc;
   c.fillStyle='rgba(220,220,220,0.7)';c.fillRect(-tw*0.15,-tor*0.12,4,1.4);}
  return _accTorso33(c,L,tw,tor,t);};
 // siempre en la tienda como destacado
-const _shopToday33=shopToday;shopToday=function(){const it=_shopToday33().filter(q=>q.id!=='skin:*:benyjr');if(it.length>=10)it.length=9;it.unshift({id:'skin:*:benyjr',p:3000,r:'l',_feat:1});return it;};
+const _shopToday33=shopToday;shopToday=function(){const it=_shopToday33().filter(q=>q.id!=='skin:*:benyjr'&&q.id!=='skin:*:florbarrio');if(it.length>=9)it.length=8;it.unshift({id:'skin:*:florbarrio',p:3000,r:'l'});it.unshift({id:'skin:*:benyjr',p:3000,r:'l',_feat:1});return it;};
+// ---------- SKIN: FLOR DE BARRIO ----------
+SKINS.push({id:'florbarrio',u:1,n:'Flor de Barrio',r:'l',p:3000,top:'#f4a6c8',pants:'#2a2b30',tt:'hoodie',shoes:'#f2f2f2',acc:{kufi:1,faceW:'#f2efe8',glassC:1,scarf:1,flowers:1},d:'Sudadera rosa de flores, pañuelo y cara tapada'});
+function kufiPat(c,x,y,w,h,col){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.strokeStyle=col;c.lineWidth=0.7;c.beginPath();for(let i=-h;i<w+h;i+=2.6){c.moveTo(x+i,y);c.lineTo(x+i+h,y+h);c.moveTo(x+i+h,y);c.lineTo(x+i,y+h);}c.stroke();c.restore();}
+const _accHead33b=accHead;accHead=function(c,L,x,y,r,t){const A=L.acc;
+ if(A.kufi){c.fillStyle='#f4f1ea';c.beginPath();c.arc(x-r*0.1,y-r*0.05,r*1.2,Math.PI*0.55,Math.PI*2.02);c.closePath();c.fill();
+  c.save();c.beginPath();c.arc(x-r*0.1,y-r*0.05,r*1.2,Math.PI*0.55,Math.PI*2.02);c.closePath();c.clip();kufiPat(c,x-r*1.4,y-r*1.3,r*2.6,r*1.1,'#c42030');c.restore();
+  c.fillStyle='#f4f1ea';c.beginPath();c.moveTo(x-r*1.15,y+r*0.2);c.lineTo(x-r*1.0,y+r*1.5);c.lineTo(x-r*0.2,y+r*1.3);c.fill();}
+ if(A.faceW){c.fillStyle=A.faceW;c.beginPath();c.moveTo(x+r*0.05,y+r*0.15);c.lineTo(x+r*1.08,y+r*0.1);c.quadraticCurveTo(x+r*1.15,y+r*0.75,x+r*0.6,y+r*1.25);c.lineTo(x-r*0.05,y+r*1.15);c.closePath();c.fill();
+  c.strokeStyle='rgba(0,0,0,0.12)';c.lineWidth=0.7;c.beginPath();c.moveTo(x+r*0.1,y+r*0.5);c.quadraticCurveTo(x+r*0.6,y+r*0.6,x+r*0.95,y+r*0.45);c.stroke();}
+ if(A.glassC){c.strokeStyle='#d8c9a0';c.lineWidth=1.1;c.fillStyle='rgba(230,240,255,0.35)';rr(c,x+r*0.25,y-r*0.4,r*0.85,r*0.5,1.6);c.fill();c.stroke();c.beginPath();c.moveTo(x+r*0.25,y-r*0.2);c.lineTo(x-r*0.4,y-r*0.25);c.stroke();}
+ return _accHead33b(c,L,x,y,r,t);};
+const _accTorso33b=accTorso;accTorso=function(c,L,tw,tor,t){const A=L.acc;
+ if(A.flowers){c.strokeStyle='rgba(255,255,255,0.92)';c.lineWidth=1.6;for(const [fx,fy] of [[-0.25,0.8],[0.22,0.55],[-0.1,0.3],[0.3,0.15],[-0.32,0.1]]){c.beginPath();c.arc(tw*fx,-tor*fy,2.4,0,TAU);c.stroke();}}
+ if(A.scarf){c.fillStyle='#ecebe6';c.fillRect(tw*0.05,-tor*1.02,5,tor*0.95);c.fillRect(-tw*0.42,-tor*1.02,4,tor*0.55);kufiPat(c,tw*0.05,-tor*1.02,5,tor*0.95,'#4a4e58');kufiPat(c,-tw*0.42,-tor*1.02,4,tor*0.55,'#4a4e58');
+  c.fillStyle='#ecebe6';for(let i=0;i<3;i++)c.fillRect(tw*0.05+i*2,-tor*0.07,1,3);}
+ return _accTorso33b(c,L,tw,tor,t);};
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}</script>
 </body>
