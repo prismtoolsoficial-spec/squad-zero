@@ -3078,7 +3078,7 @@ renderPass=function(){menuBg((menuT*20)%3000,3);ctx.setTransform(DPR,0,0,DPR,0,0
 const _itemCard24=itemCard;
 renderShop=(function(){const _rs=renderShop;return function(){
   if(shopTab!==0)return _rs();
-  const _ic=itemCard,items=shopToday();let heroIdx=0;items.forEach((it,i)=>{if((it.p||0)>(items[heroIdx].p||0))heroIdx=i;});
+  const _ic=itemCard,items=shopToday();let heroIdx=0;items.forEach((it,i)=>{if((it.p||0)>(items[heroIdx].p||0))heroIdx=i;});{const fi=items.findIndex(q=>q._feat);if(fi>=0)heroIdx=fi;}
   const order=items.slice();const hero=order.splice(heroIdx,1)[0];
   // dibujamos con la implementación base pero redirigiendo la rejilla
   const _st=shopToday;shopToday=function(){return [hero].concat(order);};
@@ -3486,6 +3486,25 @@ const _useAb32=useAbility;useAbility=function(){if(p&&!p.dead&&p.abCd<=0&&(H.las
   bannerSet('¡ESCOLTAS!','El Tanque y El Primo pelean contigo · 30 s','#ffd23a',1.8);sfx.power();addShake(6);p.abCd=abCdVal();return;}
  return _useAb32();};
 const _abIcon32=abIcon;abIcon=function(a,x,y,s){return _abIcon32(a==='squad'?'clone':a,x,y,s);};
+// ---------- SKIN: BENY JR (traje para todos) ----------
+SKINS.push({id:'benyjr',u:1,n:'Beny Jr',r:'l',p:3000,top:'#16171a',pants:'#9a9ca0',tt:'jacket',shoes:'#121214',acc:{bucket:'#141416',gaiter:'#101012',refl:1,hoodUp:'#16171a',draw:'#e8e8e8'},d:'Gorro de pescador, braga, cortavientos negro y Tech gris'});
+const _accHead33=accHead;accHead=function(c,L,x,y,r,t){const A=L.acc;
+ if(A.hoodUp){c.fillStyle=A.hoodUp;c.beginPath();c.arc(x-r*0.25,y+r*0.1,r*1.18,Math.PI*0.45,Math.PI*1.55);c.fill();c.beginPath();c.moveTo(x-r*1.1,y+r*0.5);c.lineTo(x-r*0.6,y+r*1.45);c.lineTo(x+r*0.5,y+r*1.25);c.lineTo(x+r*0.3,y+r*0.7);c.fill();}
+ if(A.gaiter){c.fillStyle=A.gaiter;c.beginPath();c.moveTo(x-r*0.55,y-r*0.05);c.lineTo(x+r*1.08,y-r*0.12);c.quadraticCurveTo(x+r*1.2,y+r*0.6,x+r*0.75,y+r*1.15);c.lineTo(x-r*0.4,y+r*1.2);c.closePath();c.fill();
+  c.fillStyle='rgba(235,235,235,0.85)';c.fillRect(x+r*0.35,y+r*0.25,r*0.35,r*0.14);}
+ if(A.bucket){c.fillStyle=A.bucket;c.beginPath();c.arc(x-0.5,y-r*0.25,r*1.02,Math.PI,TAU);c.closePath();c.fill();
+  c.beginPath();c.ellipse(x+r*0.1,y-r*0.28,r*1.75,r*0.32,0.06,0,TAU);c.fill();
+  c.fillStyle='rgba(235,235,235,0.9)';c.fillRect(x+r*0.15,y-r*0.85,r*0.4,r*0.16);
+  c.strokeStyle='#2a2a2e';c.lineWidth=0.8;c.beginPath();c.moveTo(x-r*0.9,y-r*0.42);c.lineTo(x+r*0.9,y-r*0.42);c.stroke();
+  if(A.draw){c.strokeStyle='#d0d0d0';c.lineWidth=0.7;c.beginPath();c.moveTo(x+r*0.2,y-r*0.1);c.lineTo(x+r*0.35,y+r*1.3);c.stroke();}}
+ return _accHead33(c,L,x,y,r,t);};
+const _accTorso33=accTorso;accTorso=function(c,L,tw,tor,t){const A=L.acc;
+ if(A.refl){c.strokeStyle='#050506';c.lineWidth=1;c.beginPath();c.moveTo(tw*0.32,-tor);c.lineTo(tw*0.32,-1);c.stroke();
+  const sh=0.75+0.25*Math.sin(t*3);c.fillStyle=`rgba(240,240,240,${sh})`;c.beginPath();c.arc(tw*0.05,-tor*0.72,2.6,Math.PI,TAU);c.fill();c.fillRect(tw*0.05-2.6,-tor*0.72,5.2,1.2);
+  c.fillStyle='rgba(220,220,220,0.7)';c.fillRect(-tw*0.15,-tor*0.12,4,1.4);}
+ return _accTorso33(c,L,tw,tor,t);};
+// siempre en la tienda como destacado
+const _shopToday33=shopToday;shopToday=function(){const it=_shopToday33().filter(q=>q.id!=='skin:*:benyjr');if(it.length>=10)it.length=9;it.unshift({id:'skin:*:benyjr',p:3000,r:'l',_feat:1});return it;};
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}</script>
 </body>
