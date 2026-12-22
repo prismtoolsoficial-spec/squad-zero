@@ -3521,6 +3521,25 @@ const _accTorso33b=accTorso;accTorso=function(c,L,tw,tor,t){const A=L.acc;
  if(A.scarf){c.fillStyle='#ecebe6';c.fillRect(tw*0.05,-tor*1.02,5,tor*0.95);c.fillRect(-tw*0.42,-tor*1.02,4,tor*0.55);kufiPat(c,tw*0.05,-tor*1.02,5,tor*0.95,'#4a4e58');kufiPat(c,-tw*0.42,-tor*1.02,4,tor*0.55,'#4a4e58');
   c.fillStyle='#ecebe6';for(let i=0;i<3;i++)c.fillRect(tw*0.05+i*2,-tor*0.07,1,3);}
  return _accTorso33b(c,L,tw,tor,t);};
+// ====================== V31: DUELO 3D EN PRIMERA PERSONA (offline con bots y online 1v1 / 2v2) ======================
+// El motor va aparte (duelo3d/) y solo se descarga al entrar en el modo. Clave PÚBLICA de Supabase: solo se usa Realtime.
+const RT_URL='https://hcbpomvntebkefmzamcc.supabase.co',RT_KEY='sb_publishable_Zy6BPmm3UPlsEuBDPorG_Q_PEqUZldi';
+let D3=null,D3L=null;
+function d3Load(){return D3L||(D3L=new Promise((ok,mal)=>{const s=document.createElement('script');s.src='duelo3d/duelo3d.js?v=31';s.onload=ok;s.onerror=()=>{D3L=null;s.remove();mal(new Error('duelo3d'));};document.head.appendChild(s);}));}
+function d3Rt(){if(['localhost','127.0.0.1'].includes(location.hostname)){const q=new URLSearchParams(location.search).get('rt');if(q&&/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(q))return{url:q,key:'prueba'};}return{url:RT_URL,key:RT_KEY};}
+async function d3Open(room){if(state==='d3')return;hideInput();state='d3';btns=[];for(const k in keys)keys[k]=false;mDown=false;if(MUS)MUS.gain.value=0;
+ try{await d3Load();const base=CH[HERO]||CH[0],L=skinned(base);
+  D3=window.DUELO3D.open({base:'duelo3d/',name:PROF.name||'Jugador',char:{id:base.id,name:base.name,top:L.top||base.top},chars:CH.map(c=>({id:c.id,name:c.name,top:skinned(c).top||c.top})),rt:d3Rt(),room:room||'',
+   onEnd(r){const pp=Math.round((r.win?200:60)*(r.online?1.5:1)+r.kills*10),xp=(r.win?500:200)+r.kills*30;addCh(pp);addXP(xp);saveProf();return '+'+pp+' Pia Points · +'+xp+' XP';},
+   onExit(){D3=null;state='menu';if(MUS)MUS.gain.value=SAVE.music?0.16:0;}});}
+ catch(e){state='menu';if(MUS)MUS.gain.value=SAVE.music?0.16:0;toast('DUELO 3D','No se ha podido descargar. Revisa la conexión.','#ff6a5a');}}
+const _upd34=update;update=function(dt){if(state==='d3'){T+=dt;updToasts(dt);return;}_upd34(dt);};
+const _render34=render;render=function(){if(state==='d3'){if(!D3){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#050607';ctx.fillRect(0,0,VW,VH);T1('CARGANDO DUELO 3D…',VW/2,VH/2,F1(28),'#f4f1e6','center');}return;}_render34();};
+// tarjeta en el menú principal
+const _rMenu34=renderMenu;renderMenu=function(){_rMenu34();const k=clamp(Math.min(VW/1100,VH/640),0.7,1.25),ts=Math.min(78*k,VW/11),cw=Math.min(390*k,VW*0.42),bw=Math.min(330*k,VW*0.36),bh=Math.min(44*k,VH*0.075),by=150*k+ts*0.54+16*k+104*k+14*k+(bh+6*k)*3;
+ menuBtn(44*k,by,bw,bh,'DUELO 3D ONLINE','◎','#ff3a2a',()=>d3Open());if(by+bh<VH-50){const tw=58*k;ctx.fillStyle='#ff3a2a';rr(ctx,44*k+bw-tw-10*k,by+bh/2-9*k,tw,18*k,9*k);ctx.fill();T1('NUEVO',44*k+bw-tw/2-10*k,by+bh/2+4*k,F2(11*k,700),'#fff','center');}crosshair();};
+// enlace de invitación ?sala=CODIGO
+{const q=(new URLSearchParams(location.search).get('sala')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);if(q.length===5){history.replaceState(null,'',location.pathname);setTimeout(()=>d3Open(q),400);}}
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}</script>
 </body>
